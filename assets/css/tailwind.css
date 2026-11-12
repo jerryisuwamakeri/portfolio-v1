@@ -4,235 +4,164 @@
 @import 'tailwindcss/utilities';
 
 /* ──────────────────────────────────────────────
-   Theme tokens — dark by default, html.light flips
+   Theme tokens — light by default, html.dark flips
    ────────────────────────────────────────────── */
 :root {
-  --fore-primary:   hsla(214, 32%, 91%, 1);
-  --fore-secondary: hsla(214, 32%, 91%, 1);
-  --fore-subtle:    hsla(214, 20%, 69%, 1);
-
-  --back-primary:   hsla(228, 10%, 11%, 1);
-  --back-secondary: hsla(221, 39%, 8%, 1);
-  --back-subtle:    hsla(221, 39%, 16%, 1);
-  --back-card:      hsla(215, 28%, 17%, 1);
-
-  --accent:         hsla(201, 100%, 63%, 1);
-  --second-accent:  hsla(243, 78%, 68%, 1);
-  --back-accent:    hsla(172, 67%, 70%, 1);
-
-  --border:         hsla(214, 20%, 69%, 0.3);
-  --border-strong:  hsla(0, 0%, 100%, 0.18);
+  --bg: #ffffff;
+  --panel: #f4f4f6;
+  --card: #ffffff;
+  --fg: #1f2028;
+  --fg-2: #535661;
+  --muted: #8a8d98;
+  --line: #e4e4e9;
+  --blue: #4b96ff;
+  --blue-soft: #e6f0ff;
+  --green-ink: #178a3d;
+  --green-soft: #e3f7e9;
+  --red: #ff4545;
+  --yellow: #ffd644;
+  --green: #30c85e;
+  --purple: #a587ff;
+  --tint-blue: #dceaff;
+  --tint-green: #d9f5e2;
+  --tint-yellow: #fff1c2;
+  --tint-red: #ffe0e0;
+  --tint-purple: #ece5ff;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  color-scheme: light;
 }
 
-html.light {
-  --fore-primary:   hsla(240, 6%, 10%, 1);
-  --fore-secondary: hsla(240, 4%, 16%, 1);
-  --fore-subtle:    hsla(218, 17%, 35%, 1);
-
-  --back-primary:   hsla(240, 5%, 96%, 1);
-  --back-secondary: hsla(240, 6%, 93%, 1);
-  --back-subtle:    hsla(210, 38%, 92%, 1);
-  --back-card:      #ffffff;
-
-  --accent:         hsla(221, 100%, 63%, 1);
-  --second-accent:  hsla(243, 78%, 68%, 1);
-  --back-accent:    hsla(217, 100%, 81%, 1);
-
-  --border:         hsla(214, 20%, 50%, 0.3);
-  --border-strong:  hsla(0, 0%, 0%, 0.14);
+html.dark {
+  --bg: #1f2028;
+  --panel: #2e3039;
+  --card: #262832;
+  --fg: #ffffff;
+  --fg-2: #c6c8cf;
+  --muted: #8a8d98;
+  --line: #3a3c47;
+  --blue-soft: #24324d;
+  --green-ink: #7be39b;
+  --green-soft: #1f3a2a;
+  --tint-blue: #24324d;
+  --tint-green: #1f3a2a;
+  --tint-yellow: #3d3720;
+  --tint-red: #432528;
+  --tint-purple: #2f2a4a;
+  color-scheme: dark;
 }
 
 html {
-  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 16px;
-  background-color: var(--back-primary);
-  color: var(--fore-primary);
+  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  background: var(--bg);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
-  transition: background-color 200ms ease, color 200ms ease;
+}
+@media (max-width: 640px) { html { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-body {
-  background-color: var(--back-primary);
-  color: var(--fore-primary);
-  overflow-x: hidden;
-  line-height: 1.6;
-}
+body { background: var(--bg); color: var(--fg); line-height: 1.6; overflow-x: hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: var(--blue); color: #fff; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 999px; }
 
-*, *:before, *:after {
-  box-sizing: border-box;
-  margin: 0;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--back-primary);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 150ms ease, opacity 150ms ease;
-}
-a:focus { outline: none; }
-a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 0.25s ease;
-}
-.page-enter,
-.page-leave-active {
-  opacity: 0;
-}
+.page-enter-active, .page-leave-active { transition: opacity 0.2s ease; }
+.page-enter, .page-leave-active { opacity: 0; }
 
 /* ──────────────────────────────────────────────
-   Shared primitives
+   Layout
    ────────────────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 1024px) {
+  .wrap {
+    padding-left: max(64px, env(safe-area-inset-left, 0px));
+    padding-right: max(64px, env(safe-area-inset-right, 0px));
+  }
+}
+.inner { max-width: 80rem; margin-inline: auto; }
 
-/* Nav item with gradient underline that sweeps in on hover */
-.nav--item {
-  position: relative;
-  color: var(--fore-subtle);
-  letter-spacing: 0.025em;
-  transition: color 150ms ease;
-}
-.nav--item::after {
-  content: '';
-  position: absolute;
-  height: 2px;
-  background: linear-gradient(200deg, var(--accent), var(--second-accent));
-  border-radius: 50px;
-  bottom: -1.5px;
-  left: 0;
-  right: 0;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 150ms ease-in-out;
-}
-.nav--item:hover::after,
-.nav--item:focus::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-.nav--item.nuxt-link-exact-active,
-.nav--item.is-active {
-  color: var(--fore-primary);
-  font-weight: 700;
-}
+/* Page title block used at the top of inner pages */
+.page-head { padding-block: 56px 64px; max-width: 46rem; }
+.page-head h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.18; font-weight: 400; }
+.page-head p { margin-top: 20px; font-size: 1.15rem; color: var(--fg-2); }
 
-/* Section title with the short underline (h3 in reference) */
-.sec-title {
-  display: inline-block;
-  font-size: 1.5rem;
-  font-weight: 400;
-  color: var(--fore-primary);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 2px;
-  margin-bottom: 2rem;
-}
-@media (min-width: 768px) {
-  .sec-title { font-size: 1.875rem; }
-}
-
-/* Icon-in-circle + accent heading (Toolbox / Works / Posts pattern) */
-.sec-head {
+/* Section heading: two-tone title with an optional button on the right */
+.shead {
   display: flex;
-  align-items: center;
-  margin-bottom: 2rem;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-block: 112px 48px;
 }
-.sec-head .sec-icon {
+.shead h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.25; font-weight: 400; }
+.shead h2 span { display: block; color: var(--muted); }
+@media (max-width: 760px) { .shead { padding-block: 72px 36px; } }
+
+/* ──────────────────────────────────────────────
+   Controls
+   ────────────────────────────────────────────── */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--back-subtle);
-  color: var(--accent);
-  margin-right: 1rem;
-  flex-shrink: 0;
-}
-.sec-head .sec-icon svg { width: 22px; height: 22px; }
-.sec-head h2, .sec-head h4 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-/* Outlined accent button (the "Resume" button) */
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 1rem;
-  border: 2px solid var(--accent);
-  border-radius: 0.25rem;
-  color: var(--fore-primary);
-  font-size: 1rem;
+  gap: 10px;
+  height: 64px;
+  padding: 0 36px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 1.05rem;
+  border: 2px solid var(--line);
+  color: var(--fg);
+  background: none;
   cursor: pointer;
-  transition: color 150ms ease;
+  transition: border-color 0.15s, transform 0.15s;
 }
-.btn-outline:hover { color: var(--accent); }
-.btn-outline svg { width: 16px; height: 16px; }
+.btn:hover { border-color: var(--fg); }
+.btn.dark { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn.dark:hover { transform: scale(1.02); }
+.btn.sm { height: 52px; padding: 0 26px; font-size: 0.95rem; }
 
-/* Gradient CTA button (the "Say hello" button) */
-.btn-gradient {
-  display: inline-block;
-  color: #fff;
-  padding: 0.875rem 4rem;
-  font-size: 1.25rem;
-  border-radius: 0.25rem;
-  background-image: linear-gradient(90deg, var(--accent), #a78bfa);
-  transition: background-image 200ms ease, opacity 150ms ease;
+.circle {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: inline-grid;
+  place-items: center;
+  color: var(--fg);
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
 }
-.btn-gradient:hover {
-  background-image: linear-gradient(90deg, #ec4899, #eab308);
-}
+.circle:hover { border-color: var(--fg); }
+.circle svg { width: 20px; height: 20px; }
 
-/* Arrow link ("→ Learn more") */
-.arrow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  transition: opacity 150ms ease, transform 150ms ease;
-}
-.arrow-link:hover {
-  opacity: 0.7;
-  transform: translateX(4px);
-}
-.arrow-link svg { width: 1.4em; height: 1.4em; }
+.arrow-link { display: inline-flex; align-items: center; gap: 22px; font-weight: 500; font-size: 1.1rem; }
+.arrow-link:hover .circle { border-color: var(--fg); }
 
-/* Small icon links (email / github / linkedin) */
-.icon-link {
-  display: inline-flex;
-  color: var(--fore-primary);
-  transition: color 150ms ease, transform 150ms ease;
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--fg-2);
 }
-.icon-link:hover { color: var(--accent); transform: translateY(-2px); }
-.icon-link svg { width: 20px; height: 20px; }
+.tag.ok { background: var(--green-soft); color: var(--green-ink); }
 
-/* Subtle text */
-.subtle { color: var(--fore-subtle); }
-
-/* Prose blocks */
-.prose-block > p + p { margin-top: 1rem; }
-.prose-block p { color: var(--fore-primary); line-height: 1.65; }
-
-/* Devicon sizing */
-.tool-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 1rem;
-}
-.tool-item i { font-size: 1.25rem; line-height: 1; }
 /* purgecss end ignore */
