@@ -6,11 +6,12 @@ export default {
     host: '0.0.0.0',
   },
   head: {
-    title: 'Makeri, Jerry Isuwa — Fullstack Engineer & Backend Developer',
+    title: 'Makeri, Jerry Isuwa — Fullstack Engineer',
+    htmlAttrs: { lang: 'en' },
     meta: [
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-      { name: 'theme-color', content: '#191a1f' },
+      { name: 'theme-color', content: '#ffffff' },
     ],
     link: [
       { rel: 'icon', type: 'image/jpeg', href: '/image.jpg' },
@@ -19,15 +20,17 @@ export default {
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap'
-      },
-      {
-        rel: 'stylesheet',
-        href: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css'
+        href: 'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap'
       }
-    ]
+    ],
+    // Apply the saved or system theme before first paint, so there is no flash.
+    script: [{
+      hid: 'theme',
+      innerHTML: "(function(){try{var t=localStorage.getItem('jerry-theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark')}catch(e){}})()"
+    }],
+    __dangerouslyDisableSanitizersByTagID: { theme: ['innerHTML'] }
   },
-  loading: { color: '#42b0ff' },
+  loading: { color: '#4b96ff' },
   css: [
     '@/assets/css/tailwind.css',
   ],
