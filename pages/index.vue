@@ -1,192 +1,101 @@
 <template>
-  <div class="home">
-
-    <!-- ── Intro ── -->
-    <section class="intro">
-      <div class="intro-copy">
-        <h1 class="intro-title">Makeri, Jerry Isuwa</h1>
-        <h2 class="intro-sub">Fullstack developer — web, mobile, APIs, and the infrastructure underneath.</h2>
-        <socials />
-      </div>
-      <div class="avatar">
-        <img src="/image.jpg" alt="Makeri, Jerry Isuwa" width="186" height="186" />
+  <div>
+    <!-- Hero -->
+    <section class="wrap">
+      <div class="inner hero">
+        <div>
+          <h1>Helping businesses ship complete software products, from the server to the screen.</h1>
+          <p class="lede">I design APIs and databases, build web and mobile apps, and run the servers they live on, in whatever language the project needs.</p>
+          <div class="hero-btns">
+            <a class="btn dark" :href="`mailto:${contact.email}`">Start a project</a>
+            <nuxt-link class="btn" :to="{ name: 'work' }">See my work</nuxt-link>
+          </div>
+          <nuxt-link class="arrow-link hero-more" :to="{ name: 'about' }">
+            <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            Learn more about Jerry
+          </nuxt-link>
+        </div>
+        <div class="portrait">
+          <img src="/headshot.jpg" alt="Makeri, Jerry Isuwa" width="480" height="480">
+          <span v-for="t in floating" :key="t.name" class="float" :class="t.pos"><i :style="{ background: t.color }" />{{ t.name }}</span>
+        </div>
       </div>
     </section>
 
-    <!-- ── About Me ── -->
-    <section class="about">
-      <h3 class="sec-title">About Me</h3>
-      <div class="prose-block">
-        <p>
-          I'm a fullstack developer with 5+ years of experience. I build the whole product —
-          frontend, mobile, APIs, databases, and the server infrastructure underneath — in Go,
-          JavaScript, and PHP. I also write TypeScript, Dart, Java, and Elixir depending on the project.
-        </p>
-        <p>
-          I've shipped e-commerce platforms, payment gateways, a government LMS, logistics
-          tools, genealogy platforms, and cross-platform mobile apps — most from scratch,
-          all in production. Frontends in React, Next.js, and Vue; mobile in Flutter and
-          React Native; backends in Node.js, Laravel, Go, and Spring Boot.
-        </p>
-        <p>
-          I tend to work with small teams or directly with clients, remotely, across
-          fintech, energy, government tech, e-commerce, logistics, and agriculture.
-        </p>
+    <!-- Intro -->
+    <section class="wrap">
+      <div class="inner intro">
+        <div class="facts">
+          <div v-for="[n, label] in stats" :key="label"><b>{{ n }}</b><span>{{ label }}</span></div>
+          <p class="facts-foot">Clients in {{ countries }}.</p>
+        </div>
+        <div>
+          <h2>Hi, I'm Makeri, Jerry Isuwa. I'm a fullstack engineer who owns products from the first database table to the final release.</h2>
+          <h2 class="soft">I've built fintech, agritech, healthcare, travel, e-commerce and education platforms, most of them from scratch.</h2>
+        </div>
       </div>
-      <nuxt-link :to="{name:'about'}" class="arrow-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-        Learn more
-      </nuxt-link>
     </section>
 
-    <!-- ── Toolbox ── -->
-    <section class="toolbox">
-      <div class="sec-head">
-        <span class="sec-icon">
-          <svg viewBox="0 0 512 512" fill="currentColor"><path d="M94.09 57L33 209.7V327h174V217h-87c-23.75 0-41-23-41-49s17.25-49 41-49h50.7l-24.8-62zm272.01 0L305 209.7V489h174V209.7L417.9 57zm25.9 62c23.8 0 41 23 41 49s-17.2 49-41 49-41-23-41-49 17.2-49 41-49zm-272 18c-11.6 0-23 12.8-23 31s11.4 31 23 31h169.9l24.8-62zm272 0c-11.6 0-23 12.8-23 31s11.4 31 23 31 23-12.8 23-31-11.4-31-23-31zM33 345v144h254V345z"/></svg>
-        </span>
-        <h4>Toolbox</h4>
+    <!-- Featured -->
+    <section class="wrap">
+      <div class="inner">
+        <div class="shead">
+          <h2>Featured work<span>Three systems I built recently.</span></h2>
+          <nuxt-link class="btn sm" :to="{ name: 'work' }">See all work</nuxt-link>
+        </div>
+        <div class="cards">
+          <case-card v-for="c in caseStudies" :key="c.slug" :item="c" />
+        </div>
       </div>
-      <ul class="tools">
-        <li v-for="t in tools" :key="t.name" class="tool-item">
-          <i :class="t.icon"></i>
-          <span>{{ t.name }}</span>
-        </li>
-      </ul>
     </section>
 
-    <!-- ── Works ── -->
-    <section class="works">
-      <div class="sec-head">
-        <span class="sec-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v2h-1v5.2l5.3 9.2A2 2 0 0 1 20.6 22H3.4a2 2 0 0 1-1.7-3.6L7 9.2V4H6V2zm3 2v5.8L4.9 17h14.2L15 9.8V4H9z"/></svg>
-        </span>
-        <h4>Works</h4>
+    <!-- CTA -->
+    <section class="wrap">
+      <div class="inner cta">
+        <div>
+          <h2>Have a product that needs building? Let's talk.</h2>
+          <p>Tell me what you are building, and I will reply within a day or two.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn dark" :href="`mailto:${contact.email}`">Email me</a>
+          <nuxt-link class="btn" :to="{ name: 'contact' }">Other ways to reach me</nuxt-link>
+        </div>
       </div>
-      <ul class="work-list">
-        <li v-for="w in works" :key="w.title" class="work-li">
-          <component
-            :is="w.url ? 'a' : 'nuxt-link'"
-            :href="w.url || undefined"
-            :to="w.url ? undefined : {name:'work'}"
-            :target="w.url ? '_blank' : undefined"
-            :rel="w.url ? 'noreferrer' : undefined"
-            class="work-link"
-          >
-            <div class="work-main">
-              <h3 class="work-title">
-                {{ w.title }}
-                <span v-if="w.url" class="ext-mark" aria-hidden="true">↗</span>
-              </h3>
-              <p class="work-excerpt subtle">{{ w.excerpt }}</p>
-            </div>
-            <span class="work-date subtle">{{ w.date }}</span>
-          </component>
-        </li>
-      </ul>
-      <nuxt-link :to="{name:'work'}" class="arrow-link works-more">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
-        All work
-      </nuxt-link>
     </section>
-
-    <!-- ── Projects ── -->
-    <section class="projects">
-      <div class="sec-head">
-        <span class="sec-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-        </span>
-        <h4>Projects</h4>
-      </div>
-      <ul class="work-list">
-        <li v-for="pr in projects" :key="pr.title" class="work-li">
-          <a :href="pr.url" target="_blank" rel="noreferrer" class="work-link">
-            <div class="work-main">
-              <h3 class="work-title">
-                {{ pr.title }}
-                <span class="ext-mark" aria-hidden="true">↗</span>
-              </h3>
-              <p class="work-excerpt subtle">{{ pr.excerpt }}</p>
-            </div>
-            <span class="work-date subtle">{{ pr.lang }}</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ── Contact ── -->
-    <section class="contact">
-      <h3 class="contact-title">
-        <span class="contact-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24l-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
-        </span>
-        Get in touch
-      </h3>
-      <div class="contact-text subtle">
-        <p>Have a product that needs building, fixing, or scaling? I reply within a day or two.</p>
-      </div>
-      <a href="mailto:makerijerry.dev@gmail.com" class="btn-gradient">Say hello</a>
-    </section>
-
   </div>
 </template>
 
 <script>
-import Socials from '~/components/Socials.vue'
+import CaseCard from '~/components/CaseCard.vue'
+import { caseStudies } from '~/data/projects'
+import { contact, stats, countries } from '~/data/profile'
+
 export default {
+  components: { CaseCard },
   layout: 'app',
-  components: { Socials },
   data () {
     return {
-      tools: [
-        { icon: 'devicon-javascript-plain', name: 'JavaScript' },
-        { icon: 'devicon-typescript-plain', name: 'TypeScript' },
-        { icon: 'devicon-react-original', name: 'React' },
-        { icon: 'devicon-nextjs-original', name: 'Next.js' },
-        { icon: 'devicon-vuejs-plain', name: 'Vue.js' },
-        { icon: 'devicon-nuxtjs-plain', name: 'Nuxt' },
-        { icon: 'devicon-tailwindcss-plain', name: 'Tailwind CSS' },
-        { icon: 'devicon-flutter-plain', name: 'Flutter' },
-        { icon: 'devicon-dart-plain', name: 'Dart' },
-        { icon: 'devicon-nodejs-plain', name: 'Node.js' },
-        { icon: 'devicon-php-plain', name: 'PHP' },
-        { icon: 'devicon-laravel-plain', name: 'Laravel' },
-        { icon: 'devicon-go-plain', name: 'Go' },
-        { icon: 'devicon-java-plain', name: 'Java' },
-        { icon: 'devicon-spring-plain', name: 'Spring Boot' },
-        { icon: 'devicon-postgresql-plain', name: 'PostgreSQL' },
-        { icon: 'devicon-mysql-plain', name: 'MySQL' },
-        { icon: 'devicon-mongodb-plain', name: 'MongoDB' },
-        { icon: 'devicon-redis-plain', name: 'Redis' },
-        { icon: 'devicon-amazonwebservices-original', name: 'AWS' },
-        { icon: 'devicon-docker-plain', name: 'Docker' },
-        { icon: 'devicon-nginx-original', name: 'NGINX' },
-        { icon: 'devicon-linux-plain', name: 'Linux' },
-        { icon: 'devicon-git-plain', name: 'Git' }
-      ],
-      projects: [
-        { title: 'WarehouseOS', excerpt: 'Grain warehouse inventory — lot tracking, moisture/temperature time series, spoilage risk scoring, FIFO/FEFO picking.', lang: 'Java · Spring Boot', url: 'https://github.com/jerryisuwamakeri/WarehouseOS' },
-        { title: 'envx', excerpt: 'CLI for secrets and env vars — AES-256-GCM encrypted local vault, secret injection, leaked-credential scanning.', lang: 'Go', url: 'https://github.com/jerryisuwamakeri/CLI' },
-        { title: 'Gothicchopz API', excerpt: 'Restaurant management API — menus, real-time orders over WebSockets, inventory, Flutterwave & Paystack.', lang: 'Laravel 12', url: 'https://github.com/jerryisuwamakeri/Gothicchopz-api' },
-        { title: 'OTT — Online Trade Terminal', excerpt: 'Admin-mediated marketplace — buyer/admin chat, Bitcoin payouts with live rates, Flutterwave subscriptions.', lang: 'Laravel 11', url: 'https://github.com/jerryisuwamakeri/ott' }
-      ],
-      works: [
-        { title: 'Leviyah', excerpt: 'Full-stack e-commerce platform — Next.js storefront, Laravel REST API, AWS S3, Livewire admin.', date: '2025', url: 'https://leviyah.com' },
-        { title: '3MTT Nigeria', excerpt: "Backend support and platform stability for the Federal Government's national tech upskilling programme.", date: 'Dec 2024 – Nov 2025', url: 'https://3mtt.nitda.gov.ng/' },
-        { title: 'Lonepay Africa', excerpt: 'Payment gateway for African merchants — microservices for wallet funding, users, and reconciliation.', date: 'Jun – Oct 2024', url: null },
-        { title: 'Fuel Smart Nigeria', excerpt: 'Real-time fueling station and CNG management system with hardware API integration.', date: 'Jan – May 2025', url: 'https://fuelsmart.ng/' }
+      caseStudies,
+      contact,
+      stats,
+      countries,
+      floating: [
+        { name: 'Go', pos: 'f1', color: 'var(--blue)' },
+        { name: 'React', pos: 'f2', color: 'var(--green)' },
+        { name: 'Laravel', pos: 'f3', color: 'var(--red)' },
+        { name: 'Next.js', pos: 'f4', color: 'var(--purple)' },
+        { name: 'React Native', pos: 'f5', color: 'var(--yellow)' },
+        { name: 'AWS', pos: 'f6', color: 'var(--blue)' }
       ]
     }
   },
   head () {
     return {
-      title: 'Makeri, Jerry Isuwa — Fullstack Developer',
+      title: 'Makeri, Jerry Isuwa — Fullstack Engineer',
       meta: [
-        { name: 'description', content: 'Fullstack developer based in Abuja, Nigeria. 5+ years building web apps, mobile apps, and APIs in Go, JavaScript, PHP, and Dart.' },
-        { name: 'twitter:card', content: 'summary' },
-        { name: 'og:title', content: 'Makeri, Jerry Isuwa — Fullstack Developer' },
-        { name: 'og:description', content: 'Fullstack developer building web apps, mobile apps, and APIs.' },
-        { name: 'og:image', content: '/image.jpg' }
+        { hid: 'description', name: 'description', content: 'Fullstack engineer who builds and ships complete software products: backends, web and mobile apps, and cloud infrastructure.' },
+        { hid: 'og:title', property: 'og:title', content: 'Makeri, Jerry Isuwa — Fullstack Engineer' },
+        { hid: 'og:image', property: 'og:image', content: '/headshot.jpg' }
       ]
     }
   }
