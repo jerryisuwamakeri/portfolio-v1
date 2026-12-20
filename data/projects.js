@@ -48,7 +48,7 @@ export const caseStudies = [
     short: 'Trauma education and recovery, in eight languages, on Android and the web.',
     lede: 'A trauma education and recovery platform. People learn through structured lessons, keep a private journal and track their mood, in their own language.',
     tags: ['Health education'],
-    status: 'Android · v1.3',
+    status: 'Released Dec 2026',
     art: 'trauma',
     tint: 'green',
     points: [
