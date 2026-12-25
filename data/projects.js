@@ -7,8 +7,6 @@ export const caseStudies = [
     lede: 'A records system for clinics and hospitals that runs on the local network, so care continues when the internet does not.',
     tags: ['Healthcare'],
     status: 'In development',
-    art: 'emr',
-    tint: 'blue',
     points: [
       ['22 modules', 'covering patients, encounters, laboratory, pharmacy, billing, admissions, wards and inventory.'],
       ['Secure sign-in', 'with role-based access, passkeys and two-factor authentication.'],
@@ -28,8 +26,6 @@ export const caseStudies = [
     lede: 'A booking platform for a luxury travel and concierge company. Customers book flights, hotels and car hire from live suppliers, and staff run everything from one back office.',
     tags: ['Travel', 'Booking platform'],
     status: null,
-    art: 'flipside',
-    tint: 'yellow',
     points: [
       ['Live inventory', 'from Duffel for flights and hotels, and from Booking.com for car hire.'],
       ['Correct prices:', 'every booking is re-quoted with the supplier before payment, so customers always pay the current price.'],
@@ -49,8 +45,6 @@ export const caseStudies = [
     lede: 'A trauma education and recovery platform. People learn through structured lessons, keep a private journal and track their mood, in their own language.',
     tags: ['Health education'],
     status: 'Released Dec 2026',
-    art: 'trauma',
-    tint: 'green',
     points: [
       ['Eight languages:', 'English, Arabic, French, Hausa, Igbo, Nigerian Pidgin, Swahili and Yoruba.'],
       ['Lessons and quizzes', 'with progress tracking, badges and PDF certificates.'],
@@ -67,17 +61,17 @@ export const caseStudies = [
 
 // Live client products, shown as cards on /work.
 export const liveProjects = [
-  { title: 'Lambuvet', url: 'https://lambuvet.com', sector: 'AgriTech', date: '2026', tint: 'green',
+  { title: 'Lambuvet', url: 'https://lambuvet.com', sector: 'AgriTech', date: '2026',
     text: 'Veterinary and livestock management for Nigerian farmers: animal and flock records, vet cases, treatment history and insurance.' },
-  { title: 'Leviyah', url: 'https://leviyah.com', sector: 'E-commerce', date: '2025', tint: 'purple',
+  { title: 'Leviyah', url: 'https://leviyah.com', sector: 'E-commerce', date: '2025',
     text: 'A complete online store with a Next.js storefront, a Laravel API, media on AWS S3 and a live admin dashboard.' },
-  { title: 'Spotlighthub', url: 'https://spotlighticket.com', sector: 'Ticketing', date: '2025', tint: 'yellow',
+  { title: 'Spotlighthub', url: 'https://spotlighticket.com', sector: 'Ticketing', date: '2025',
     text: 'A ticketing marketplace with instant QR tickets, Paystack, Flutterwave and Stripe checkout, and real-time sales for organisers.' },
-  { title: 'Reekadia Records', url: 'https://www.reekadiarecords.com/', sector: 'Music', date: 'Aug to Sep 2026', tint: 'red',
+  { title: 'Reekadia Records', url: 'https://www.reekadiarecords.com/', sector: 'Music', date: 'Aug to Sep 2026',
     text: 'The official website of Afrobeats artist Reekado Banks and his label, with music, videos, tour dates, merchandise and bookings.' },
-  { title: 'Tuwanx', url: 'https://tuwanx.com', sector: 'Mobile', date: '2025 to 2026', tint: 'blue',
+  { title: 'Tuwanx', url: 'https://tuwanx.com', sector: 'Mobile', date: '2025 to 2026',
     text: 'An iOS and Android app with its backend, built from scratch: real-time APIs, authentication and a deployment pipeline.' },
-  { title: 'Fuel Smart Nigeria', url: 'https://fuelsmart.ng/', sector: 'Energy', date: '2025', tint: 'gray',
+  { title: 'Fuel Smart Nigeria', url: 'https://fuelsmart.ng/', sector: 'Energy', date: '2025',
     text: 'Real-time management for fuel and CNG stations: pump tracking, billing, hardware integration and analytics.' }
 ]
 

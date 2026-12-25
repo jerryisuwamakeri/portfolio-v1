@@ -12,10 +12,6 @@
         <p class="lede">{{ item.lede }}</p>
       </header>
 
-      <div class="panel" :class="`tint-${item.tint}`">
-        <case-art :kind="item.art" />
-      </div>
-
       <div class="body">
         <dl class="facts">
           <div v-for="[k, v] in item.facts" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
@@ -38,11 +34,9 @@
 </template>
 
 <script>
-import CaseArt from '~/components/CaseArt.vue'
 import { caseStudies } from '~/data/projects'
 
 export default {
-  components: { CaseArt },
   layout: 'app',
   validate ({ params }) {
     return caseStudies.some(c => c.slug === params.slug)
@@ -71,10 +65,7 @@ export default {
 .head h1 { font-size: clamp(1.8rem, 4.4vw, 3.4rem); line-height: 1.15; font-weight: 400; overflow-wrap: break-word; }
 .lede { font-size: 1.2rem; color: var(--fg-2); }
 
-.panel { border-radius: 32px; padding: 56px; display: grid; place-items: center; overflow: hidden; }
-@media (max-width: 620px) { .panel { padding: 24px; border-radius: 24px; } }
-
-.body { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 64px; padding-top: 64px; }
+.body { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .body { grid-template-columns: 1fr; gap: 40px; padding-top: 44px; } }
 .facts { margin: 0; display: grid; gap: 22px; align-content: start; }
 .facts dt { font-size: 0.88rem; color: var(--muted); }
